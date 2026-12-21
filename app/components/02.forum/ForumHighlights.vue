@@ -453,6 +453,13 @@ const onDropTransitionEnd = (e: TransitionEvent) => {
   transform-origin: left center;
   transition: transform 0.25s ease;
 
+  // pc 欄寬只剩 405.7px（(494 − 32 − 34) / 1.05），22 字上下的標題幾乎貼齊上限，
+  // 縮放／DPR 進位就會折行。palt 把全形標點（「」《》：）收成半形字幅，漢字不變；
+  // 子集字型有保留此 feature，字型不支援時 CSS 自動忽略、退回原寬。
+  @include rwd-min('pc') {
+    font-feature-settings: 'palt';
+  }
+
   .highlights__link:hover &,
   .highlights__link:focus-visible & {
     transform: scale(1.05);
