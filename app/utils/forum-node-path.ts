@@ -831,7 +831,7 @@ const PC_FRONT_NODES: ForumPathNode[] = [
 // 形狀不變量（relIn/relOut/hIn/hOut）則是**從稿抽的**，誤差 1.9–2.5px ——
 // 那個 ~2px 是中心線與 outline 單側的固定偏移，不是模型誤差（同前半段 mob）。
 //
-// 精彩活動可被 ?highlights=1 關掉 → 掛在它身上的點標 optional，關掉時整條會自己重接。
+// 精彩活動可被 ?highlights=0 關掉 → 掛在它身上的點標 optional，關掉時整條會自己重接。
 const AGENDA_END: ForumPathAnchor = { sel: '.agenda', edge: 'bottom' };
 /** 接縫：`.sec2` 與 `.section3` 的交界。
  *  錨在零高度的 `.sec2__seam` 而非 `.sec2__pin` —— 後者是 sticky（覆蓋過場要定住 forum

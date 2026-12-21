@@ -71,9 +71,14 @@ export const FAMILIES = [
 export const WEIGHT = '300 500';
 
 /** 依碼位切批。輸入已依碼位排序時，每批的 unicode-range 會是連續區段、最精簡。 */
+// 批數照 size 上限算，但字數**平均分**到各批，不留零頭批。
+// 原本依序切 size 字一批，總字數剛好超過 size 的倍數一點點時（例：2102 ＝ 3×700 ＋ 2），
+// 最後一批只剩 2 個字，Google 對這種極小子集的字型檔回 HTTP 400（2026-12-21 實測）。
 export function splitBatches(chars, size = BATCH_MAX) {
+  const count = Math.ceil(chars.length / size);
+  const per = Math.ceil(chars.length / count);
   const out = [];
-  for (let i = 0; i < chars.length; i += size) out.push(chars.slice(i, i + size));
+  for (let i = 0; i < chars.length; i += per) out.push(chars.slice(i, i + per));
   return out;
 }
 

@@ -256,7 +256,7 @@ function buildOrangeCoreProgress() {
   //   且**保留每 key 的追蹤粒度**（回傳 Record<key, ComputedRef> 則模板要寫 .value）。
   //
   // marks 缺 key ＝ 該斷點不觸發（at[bp] 為 null）、或節點是 optional 且被跳過
-  // （?highlights=1 沒帶時整個精彩活動不渲染）→ 恆 false。marks 為 null（尚未建線／
+  // （帶 ?highlights=0 時整個精彩活動不渲染）→ 恆 false。marks 為 null（尚未建線／
   // 斷點切換後的 reset）同理，故不必另外判 forumPathActive。
   const forumPathEvents = reactive(
     Object.fromEntries(

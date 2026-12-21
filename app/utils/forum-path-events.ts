@@ -129,7 +129,7 @@ export const FORUM_PATH_EVENTS: readonly ForumPathEvent[] = [
     at: { pc: 'R0', pad: 'S0', mob: 'T0' },
   },
   {
-    // 掛在唯一的 optional 節點上（`.highlights__item`）：不帶 ?highlights=1 時整個精彩活動
+    // 掛在唯一的 optional 節點上（`.highlights__item`）：帶 ?highlights=0 時整個精彩活動
     // 不渲染 → 節點被跳過 → marks 缺這個 key → 事件恆 false，而**不是**當成打錯字。
     key: 'probeHighlights',
     label: '探針：精彩活動第二則（?highlights 關掉時節點被跳過）',
@@ -154,7 +154,7 @@ export function dLenFor(e: ForumPathEvent, bp: ForumBp): number {
  *
  * 兩種「查不到」刻意**不在這裡分辨**：
  *   ① 事件表打錯節點編號 → 是 bug
- *   ② 節點標了 optional 且被跳過（?highlights=1 沒帶時整個精彩活動不渲染）→ 合法
+ *   ② 節點標了 optional 且被跳過（帶 ?highlights=0 時整個精彩活動不渲染）→ 合法
  * 分辨要比對節點表，那是呼叫端的事（見 unknownEventNodes）；本函式維持純粹、可測。
  *
  * ⚠ pathLen ≤ 0 回空表，不回 NaN 門檻：NaN 的比較永遠是 false，事件會靜默永不觸發。
