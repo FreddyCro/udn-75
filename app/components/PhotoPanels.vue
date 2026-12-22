@@ -146,6 +146,8 @@ onMounted(() => {
   // 降級：不 pin，交給 CSS 原生橫向捲動（.photo-panels--static）
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     rootRef.value?.classList.add('photo-panels--static');
+    // 原生捲動是唯一能看到右側照片的方式：讓鍵盤使用者能把焦點移進來用方向鍵捲
+    stageRef.value?.setAttribute('tabindex', '0');
     return;
   }
   mq = window.matchMedia(`(min-width: ${TABLET_BREAKPOINTS}px)`);
@@ -285,5 +287,26 @@ onBeforeUnmount(() => {
   height: auto;
   padding: 40px 0;
   overflow-x: auto;
+
+  // 細捲軸、站內配色（同 BlessingPartners），取代 PC 上的系統捲軸
+  scrollbar-color: var(--color-gray) #bcbcbc;
+  scrollbar-width: thin;
+
+  &::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #bcbcbc;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-gray);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 2px;
+  }
 }
 </style>

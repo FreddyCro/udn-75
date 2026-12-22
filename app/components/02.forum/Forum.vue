@@ -27,13 +27,12 @@ const forum = str.forum as {
   event4: ForumEvent;
 };
 
-// 現場精彩活動：活動尚未發生，**預設不顯示**，帶 ?highlights=1 才出現。
+// 現場精彩活動：活動已結束，**預設顯示**；帶 ?highlights=0 可暫時藏起（對位、比對用）。
 // 用 useRoute().query 而非直接讀 location：SSR 與 client 拿到同一個值，不會 hydration mismatch。
-// 活動結束後把預設改成顯示即可（把條件反過來）。
 // ⚠ 這一段的顯隱會改變後半段設計線的可用錨點 —— 掛在它身上的 waypoint 必須標 optional，
 //   見 architecture/forum-node-path.md 的「大聲失敗的規則，與它的例外」。
 const route = useRoute();
-const highlightsVisible = computed(() => route.query.highlights === '1');
+const highlightsVisible = computed(() => route.query.highlights !== '0');
 
 // 設計線平常完全看不見 —— 它預設 stroke: transparent，開發時要對位才需要看見，
 // 故用 ?pathdebug 把它上色（實際的上色規則在 ForumCorePath 的 .sec2__path--debug）。
@@ -172,9 +171,7 @@ onBeforeUnmount(() => {
         <ForumEvent :event="forum.event4" />
       </div>
 
-      <!-- ⚠️ 精彩活動目前藏在 ?highlights=1 之後（見上方 highlightsVisible）。
-           埋著沒有壞處：旗子一開 GA 就跟著生效；沒開時這個 term 不會有任何資料，
-           那與「區塊還沒上線」的事實一致。 -->
+      <!-- 精彩活動預設顯示，?highlights=0 可藏起（見上方 highlightsVisible）。 -->
       <ForumHighlights
         v-if="highlightsVisible"
         v-ga-view="agendaRevealed ? 'symposium_review' : ''"
